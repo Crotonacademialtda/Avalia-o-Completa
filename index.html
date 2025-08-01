@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Avaliação Física Completa</title>
+<style>
+  /* --- CSS Copiado INTEGRALMENTE do seu index.html original --- */
+  @font-face {
+    font-family: "Eurostile Next LT Pro Semibold Extended";
+    src: url("./fonts/Eurostile Next LT Pro Semibold Extended.ttf")
+      format("truetype");
+    font-weight: normal;
+    font-style: normal;
+  }
+
+  @font-face {
+    font-family: "Manrope Semibold";
+    src: url("./fonts/Manrope Semibold.ttf") format("truetype");
+    font-weight: normal;
+    font-style: normal;
+  }
+
+  body {
+    background-color: #1c1c1c;
+    color: white;
+    font-family: "Manrope Semibold", sans-serif;
+    margin: 0;
+    padding: 20px;
+    max-width: 1000px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  h1 {
+    font-family: "Eurostile Next LT Pro Semibold Extended", sans-serif;
+    color: #f6a117;
+    margin-bottom: 20px;
+  }
+
+  h2 {
+    font-family: "Eurostile Next LT Pro Semibold Extended", sans-serif;
+    color: white;
+    margin-top: 20px;
+    margin-bottom: 15px;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+  }
+
+  nav button {
+    background-color: transparent;
+    border: 2px solid #f6a117;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: "Manrope Semibold", sans-serif;
+    font-size: 16px;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  nav button:hover {
+    background-color: #f6a117;
+    color: #1c1c1c;
+  }
+
+  form.section {
+    display: none;
+    border: 1px solid #333;
+    padding: 20px;
+    border-radius: 8px;
+    background-color: #2a2a2a;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  }
+
+  form.section.active {
+    display: block;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 1em;
+    color: white;
+  }
+
+  input[type="text"],
+  input[type="number"],
+  input[type="email"],
+  input[type="date"],
+  textarea,
+  select {
+    width: calc(100% - 10px); /* Ajustado para padding */
+    padding: 8px;
+    margin-top: 5px;
+    margin-bottom: 10px;
+    border: 2px solid #f6a117;
+    border-radius: 4px;
+    background-color: #333;
+    color: white;
+    font-family: "Manrope Semibold", sans-serif;
+    box-sizing: border-box; /* Garante que padding não aumente a largura total */
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 60px;
+  }
+
+  input[type="checkbox"],
+  input[type="radio"] {
+    margin-right: 8px;
+    transform: scale(1.2);
+    accent-color: #f6a117; /* Cor do checkbox/radio marcado */
+  }
+
+  fieldset {
+    border: 2px solid #f6a117;
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+    background-color: #333;
+  }
+
+  legend {
+    font-family: "Eurostile Next LT Pro Semibold Extended", sans-serif;
+    color: #f6a117;
+    font-size: 1.2em;
+    padding: 0 10px;
+    background-color: #333; /* Ajuste para combinar com o fundo do fieldset */
+    border-radius: 5px;
+  }
+
+  .button-group {
+    margin-top: 20px;
+    display: flex;
+    gap: 10px; /* Espaço entre os botões */
+  }
+
+  .button-group button,
+  .section > button { /* Para botões fora de um grupo explícito */
+    background-color: transparent;
+    border: 2px solid #f6a117;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-family: "Manrope Semibold", sans-serif;
+    font-size: 1em;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+
+  .button-group button:hover,
+  .section > button:hover {
+    background-color: #f6a117;
+    color: #1c1c1c;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background-color: #333;
+    color: white;
+  }
+
+  table th,
+  table td {
+    border: 1px solid #f6a117;
+    padding: 10px;
+    text-align: left;
+  }
+
+  table thead {
+    background-color: #f6a117;
+    color: #1c1c1c;
+  }
+
+  table tbody tr:nth-child(even) {
+    background-color: #444;
+  }
+
+  #composicaoPreview, #posturalPreview {
+    margin-top: 15px;
+    border: 1px solid #f6a117;
+    padding: 10px;
+    border-radius: 5px;
+    background-color: #333;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    align-items: center;
+  }
+
+  #composicaoPreview img, #posturalPreview img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #555;
+    border-radius: 4px;
+  }
+
+  #composicaoPreview embed, #posturalPreview embed {
+    width: 100%;
+    height: 500px;
+    border: 1px solid #555;
+    border-radius: 4px;
+  }
+  /* --- FIM do CSS Copiado INTEGRALMENTE do seu index.html original --- */
+</style>
+</head>
+<body>
+
+<h1>Avaliação Física Completa</h1>
+
+<nav>
+  <button type="button" onclick="showSection('formInformacoesPessoais')">Informações Pessoais</button>
+  <button type="button" onclick="showSection('formAnamnese')">Anamnese</button>
+  <button type="button" onclick="showSection('formParq')">Questionário PAR-Q</button>
+  <button type="button" onclick="showSection('formEstratificacao')">Estratificação Cardiovascular</button>
+  <button type="button" onclick="showSection('formAntropometria')">Antropometria</button>
+  <button type="button" onclick="showSection('formComposicao')">Composição Corporal</button>
+  <button type="button" onclick="showSection('formPostural')">Avaliação Postural</button>
+  <button type="button" onclick="showSection('formTestesFisicos')">Testes Físicos</button>
+</nav>
+
+<form id="formInformacoesPessoais" class="section active" onsubmit="return false;">
+  <h2>Informações Pessoais</h2>
+  <label>Nome Completo:<input type="text" name="nome_completo" /></label>
+  <label>Data de Nascimento:<input type="date" name="data_nascimento" /></label>
+  <label>Idade:<input type="number" name="idade" /></label>
+  <label>Peso (kg):<input type="number" step="0.01" name="peso" /></label>
+  <label>Gênero:
+    <select name="genero">
+      <option value="">Selecione</option>
+      <option value="masculino">Masculino</option>
+      <option value="feminino">Feminino</option>
+      <option value="outro">Outro</option>
+    </select>
+  </label>
+  <label>Email:<input type="email" name="email" /></label>
+  <label>Telefone:<input type="text" name="telefone" /></label>
+  <label>Endereço:<input type="text" name="endereco" /></label>
+  <label>Cidade:<input type="text" name="cidade" /></label>
+  <label>CEP:<input type="text" name="cep" /></label>
+  <label>Altura (cm):<input type="number" step="0.01" name="altura" /></label>
+  <div class="button-group">
+    <button type="button" class="print-btn" onclick="window.print()">Imprimir Informações Pessoais</button>
+    <button type="button" class="save-btn" onclick="saveFormData('formInformacoesPessoais')">Salvar</button>
+    <button type="button" class="clear-btn" onclick="clearForm('formInformacoesPessoais')">Limpar Formulário</button>
+  </div>
+</form>
+
+<form id="formAnamnese" class="section" onsubmit="return false;">
+  <h2>Anamnese</h2>
+  <label>Objetivos:
+    <textarea name="objetivos" rows="3"></textarea>
+  </label>
+  <label>Histórico de atividade física:
+    <textarea name="historico_atividade" rows="4"></textarea>
+  </label>
+  <label>Descreva seu último programa de treino(exercícios, frequência semanal, duração total do treino, percepção do esforço realizado, treinamento aeróbico, etc.):
+    <textarea name="ultimo_programa" rows="5"></textarea>
+  </label>
+  <fieldset>
+  <legend>Marque as opções:</legend>
+  <label><input type="checkbox" name="condicoes" value="diabetes_tipo_1" /> Diabetes Tipo I</label>
+  <label><input type="checkbox" name="condicoes" value="diabetes_tipo_2" /> Diabetes Tipo II</label>
+  <label><input type="checkbox" name="condicoes" value="hipertensao" /> Hipertensão</label>
+  <label><input type="checkbox" name="condicoes" value="hipotensao" /> Hipotensão</label>
+  <label><input type="checkbox" name="condicoes" value="fumante" /> Fumante</label>
+  <label><input type="checkbox" name="condicoes" value="hipotireoidismo" /> Hipotireoidismo</label>
+  <label><input type="checkbox" name="condicoes" value="lipidemia" /> Lipidemia</label>
+  <label><input type="checkbox" name="condicoes" value="epilepsia" /> Epilepsia/Convulsões</label>
+  <label><input type="checkbox" name="condicoes" value="disturbios_gastro" /> Distúrbios gastrointestinais</label>
+  <label><input type="checkbox" name="condicoes" value="alteracoes_psicologicas" /> Alterações psicológicas</label>
+  <label><input type="checkbox" name="condicoes" value="alergia" /> Alergia</label>
+  <label><input type="checkbox" name="condicoes" value="osteoporose" /> Osteoporose</label>
+  <label><input type="checkbox" name="condicoes" value="osteopenia" /> Osteopenia</label>
+  <label><input type="checkbox" name="condicoes" value="dores_coluna" /> Dores na coluna</label>
+  <label><input type="checkbox" name="condicoes" value="dores_articulares" /> Dores articulares</label>
+  <label><input type="checkbox" name="condicoes" value="artrose" /> Artrose</label>
+  <label><input type="checkbox" name="condicoes" value="artrite" /> Artrite</label>
+  <label><input type="checkbox" name="condicoes" value="bursite" /> Bursite</label>
+  <label><input type="checkbox" name="condicoes" value="tendinite" /> Tendinite</label>
+  <label><input type="checkbox" name="condicoes" value="fibromialgia" /> Fibromialgia</label>
+  <label>Observação(ões):<textarea name="observacao_condicoes" rows="3"></textarea></label>
+</fieldset>
+
+  <label>Cirurgias:<textarea name="cirurgias" rows="2"></textarea></label>
+  <label>Medicamentos:<textarea name="medicamentos" rows="2"></textarea></label>
+  <label>Fraturas:<textarea name="fraturas" rows="2"></textarea></label>
+  <label>Consumo de álcool:<textarea name="Consumo de álcool" rows="2"></textarea></label>
+  <label>Hábitos Alimentares:<textarea name="habitos_alimentares" rows="3"></textarea></label>
+  <label>Histórico Familiar:<textarea name="historico_familiar" rows="3"></textarea></label>
+  <label>Frequência Cardíaca: <input type="text" name="frequencia_cardiaca" /></label>
+  <label>Pressão Arterial: <input type="text" name="pressao_arterial" /></label>
+  <label>Alterações Cardíacas:<textarea name="alteracoes_cardiacas" rows="2"></textarea></label>
+  <label>Alteração PA:<textarea name="alteracao_pa" rows="2"></textarea></label>
+  <label>Outra patologia:<textarea name="outra_patologia" rows="2"></textarea></label>
+  <label>Profissão: <input type="text" name="profissao" /></label>
+  <label>Observação(ões):<textarea name="Observação(ões)" rows="3"></textarea></label>
+  <label>Lesões atuais ou anteriores:<textarea name="lesoes" rows="3"></textarea></label>
+  <label>Possui algum problema respiratório? <input type="text" name="problema_respiratorio" /></label>
+  <label>Dor no peito, palpitação ou mal-estar? <input type="text" name="dor_peito" /></label>
+  <label>Tem anemia? <input type="text" name="anemia" /></label>
+  <label>Horas de Sono: <input type="number" name="horas_sono" /></label>
+  <label>Observação(ões) do Sono:<textarea name="obs_sono" rows="3"></textarea></label>
+  <label>Quantas vezes na semana você se compromete a se exercitar? <input type="number" name="freq_exercicio" /></label>
+  <label>Qual o tempo (minutos) que você tem disponível para cada sessão de treinamento? <input type="number" name="tempo_sessao" /></label>
+  <label>Quais os ergômetros (ex: bicicleta, elíptico ou esteira) de sua preferência?<textarea name="ergometros" rows="3"></textarea></label>
+  <div class="button-group">
+    <button type="button" class="print-btn" onclick="window.print()">Imprimir Anamnese</button>
+    <button type="button" class="save-btn" onclick="saveFormData('formAnamnese')">Salvar</button>
+    <button type="button" class="clear-btn" onclick="clearForm('formAnamnese')">Limpar Formulário</button>
+  </div>
+</form>
+
+<form id="formParq" class="section" onsubmit="return false;">
+  <h2>Questionário PAR-Q</h2>
+
+  <label>1 - Alguma vez um médico lhe disse que você possui um problema do coração e lhe recomendou que só fizesse atividade física sob supervisão médica?<br/>
+    <input type="radio" name="q1" value="sim" required /> Sim
+    <input type="radio" name="q1" value="nao" /> Não
+  </label>
+
+  <label>2 - Você sente dor no peito causada pela prática de atividade física?<br/>
+    <input type="radio" name="q2" value="sim" required /> Sim
+    <input type="radio" name="q2" value="nao" /> Não
+  </label>
+
+  <label>3 - Você sentiu dor no peito no último mês?<br/>
+    <input type="radio" name="q3" value="sim" required /> Sim
+    <input type="radio" name="q3" value="nao" /> Não
+  </label>
+
+  <label>4 - Você tende a perder a consciência ou cair como resultado de tontura?<br/>
+    <input type="radio" name="q4" value="sim" required /> Sim
+    <input type="radio" name="q4" value="nao" /> Não
+  </label>
+
+  <label>5 - Você tem algum problema ósseo ou muscular que poderia ser agravado com a prática de atividade física?<br/>
+    <input type="radio" name="q5" value="sim" required /> Sim
+    <input type="radio" name="q5" value="nao" /> Não
+  </label>
+
+  <label>6 - Algum médico já lhe recomendou o uso de medicamentos para a sua pressão arterial, para circulação ou coração?<br/>
+    <input type="radio" name="q6" value="sim" required /> Sim
+    <input type="radio" name="q6" value="nao" /> Não
+  </label>
+
+  <label>7 - Você tem consciência, através da sua própria experiência ou aconselhamento médico, de alguma outra razão física que impeça sua prática de atividade física sem supervisão médica?<br/>
+    <input type="radio" name="q7" value="sim" required /> Sim
+    <input type="radio" name="q7" value="nao" /> Não
+  </label>
+
+  <label>8 - Você toma atualmente algum tipo de medicação de uso contínuo?<br/>
+    <input type="radio" name="q8" value="sim" required /> Sim
+    <input type="radio" name="q8" value="nao" /> Não
+  </label>
+
+  <label>9 - Você realiza algum tratamento médico contínuo, que possa ser afetado ou prejudicado com a atividade física?<br/>
+    <input type="radio" name="q9" value="sim" required /> Sim
+    <input type="radio" name="q9" value="nao" /> Não
+  </label>
+
+  <label>10 - Você já se submeteu a algum tipo de cirurgia, que comprometa de alguma forma a atividade física?<br/>
+    <input type="radio" name="q10" value="sim" required /> Sim
+    <input type="radio" name="q10" value="nao" /> Não
+  </label>
+
+  <label>Observação(ões):<br/>
+    <textarea name="observacao_parq" rows="3"></textarea>
+  </label>
+  <div class="button-group">
+    <button type="button" class="print-btn" onclick="window.print()">Imprimir Questionário PAR-Q</button>
+    <button type="button" class="save-btn" onclick="saveFormData('formParq')">Salvar</button>
+    <button type="button" class="clear-btn" onclick="clearForm('formParq')">Limpar Formulário</button>
+  </div>
+</form>
+
+<form id="formEstratificacao" class="section" onsubmit="return false;">
+  <h2>Estratificação de Risco Cardiovascular (Baseado no ACSM)</h2>
+
+  <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+    <thead>
+      <tr>
+        <th>Situação do Indivíduo</th>
+        <th>Doença Conhecida ou Sintomas?</th>
+        <th>Participa Regularmente de Exercício?</th>
+        <th>Precisa de Liberação Médica?</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Baixo Risco</td>
+        <td>Não</td>
+        <td>Sim ou Não</td>
+        <td>Não</td>
+      </tr>
+      <tr>
+        <td>Moderado Risco</td>
+        <td>Sim (sem sintomas)</td>
+        <td>Sim</td>
+        <td>Não (para exercícios leves/moderados)</td>
+      </tr>
+      <tr>
+        <td>Alto Risco</td>
+        <td>Sim (com sintomas)</td>
+        <td>Sim ou Não</td>
+        <td><strong>Sim</strong>, antes de qualquer exercício</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p style="margin-top: 15px;">⚠️ <strong>Nota:</strong> Doenças consideradas incluem cardiovasculares, metabólicas (como diabetes) ou renais. Sinais incluem dor no peito, falta de ar, tontura, desmaio, inchaço nos tornozelos, batimentos irregulares ou cansaço extremo com esforço leve.</p>
+
+  <label style="margin-top: 20px;">Observação(ões):
+    <textarea name="observacoes_estratificacao" rows="4"></textarea>
+  </label>
+  <div class="button-group">
+    <button type="button" class="print-btn" onclick="window.print()">Imprimir Página</button>
+    <button type="button" class="save-btn" onclick="saveFormData('formEstratificacao')">Salvar</button>
+    <button type="button" class="clear-btn" onclick="clearForm('formEstratificacao')">Limpar</button>
+  </div>
+</form>
+
+<form id="formAntropometria" class="section" onsubmit="return false;">
+  <h2>Antropometria</h2>
+
+  <label>Pescoço: <input type="number" step="0.01" name="pescoco" /></label>
+  <label>Ombro: <input type="number" step="0.01" name="ombro" /></label>
+  <label>Tórax Inspirado: <input type="number" step="0.01" name="torax_inspirado" /></label>
+  <label>Tórax Expirado: <input type="number" step="0.01" name="torax_expirado" /></label>
+  <label>Peito: <input type="number" step="0.01" name="peito" /></label>
+  <label>Cintura Escapular: <input type="number" step="0.01" name="cintura_escapular" /></label>
+  <label>Cintura: <input type="number" step="0.01" name="cintura" /></label>
+  <label>Abdome: <input type="number" step="0.01" name="abdome" /></label>
+  <label>Quadril: <input type="number" step="0.01" name="quadril" /></label>
+
+  <fieldset>
+    <legend>Coxa Relaxada</legend>
+    <label>Esquerda: <input type="number" step="0.01" name="coxa_relaxada_esquerda" /></label>
+    <label>Direita: <input type="number" step="0.01" name="coxa_relaxada_direita" /></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Coxa Contraída</legend>
+    <label>Esquerda: <input type="number" step="0.01" name="coxa_contraida_esquerda" /></label>
+    <label>Direita: <input type="number" step="0.01" name="coxa_contraida_direita" /></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Panturrilha</legend>
+    <label>Esquerda: <input type="number" step="0.01" name="panturrilha_esquerda" /></label>
+    <label>Direita: <input type="number" step="0.01" name="panturrilha_direita" /></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Braço Relaxado</legend>
+    <label>Esquerdo: <input type="number" step="0.01" name="braco_relaxado_esquerdo" /></label>
+    <label>Direito: <input type="number" step="0.01" name="braco_relaxado_direito" /></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Braço Contraído</legend>
+    <label>Esquerdo: <input type="number" step="0.01" name="braco_contraido_esquerdo" /></label>
+    <label>Direito: <input type="number" step="0.01" name="braco_contraido_direito" /></label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Antebraço</legend>
+    <label>Esquerdo: <input type="number" step="0.01" name="antebraco_esquerdo" /></label>
+    <label>Direito: <input type="number" step="0.01" name="antebraco_direito" /></label>
+  </fieldset>
+
+  <label>CLASSIFICAÇÃO DA RELAÇÃO ENTRE A CINTURA E O QUADRIL – MASCULINO: <input type="text" name="classificacao_cintura_quadril_masc" /></label>
+  <label style="margin-bottom: 30px;">CLASSIFICAÇÃO DA RELAÇÃO ENTRE A CINTURA E O QUADRIL – FEMININO: <input type="text" name="classificacao_cintura_quadril_fem" /></label>
+
+  <fieldset>
+    <legend>Calcular Relação Cintura/Quadril (RCQ)</legend>
+
+    <label for="cintura_calc">Circunferência da Cintura (cm):
+      <input type="number" id="cintura_calc" name="cintura_calc" step="0.1" min="0" />
+    </label>
+    <label for="quadril_calc">Circunferência do Quadril (cm):
+      <input type="number" id="quadril_calc" name="quadril_calc" step="0.1" min="0" />
+    </label>
+    <label for="sexo_calc">Sexo:
+      <select id="sexo_calc" name="sexo_calc">
+        <option value="">Selecione</option>
+        <option value="masculino">Masculino</option>
+        <option value="feminino">Feminino</option>
+      </select>
+    </label>
+
+    <button type="button" class="save-btn" onclick="calcularRCQAntropometria()">Calcular RCQ e Classificação</button>
+
+    <div id="resultadoRCQAntropometria" style="margin-top: 20px;"></div>
+  </fieldset>
+  <fieldset>
+    <legend>Tabela de Classificação da Relação Cintura/Quadril (RCQ)</legend>
+    
+    <table style="margin-bottom: 15px;">
+      <thead>
+        <tr>
+          <th>Classificação - Masculino</th>
+          <th>RCQ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Baixo Risco</td>
+          <td>< 0,90</td>
+        </tr>
+        <tr>
+          <td>Risco Moderado</td>
+          <td>0,90 – 0,99</td>
+        </tr>
+        <tr>
+          <td>Alto Risco</td>
+          <td>>= 1,00</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Classificação - Feminino</th>
+          <th>RCQ</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Baixo Risco</td>
+          <td>< 0,80</td>
+        </tr>
+        <tr>
+          <td>Risco Moderado</td>
+          <td>0,80 – 0,84</td>
+        </tr>
+        <tr>
+          <td>Alto Risco</td>
+          <td>>= 0,85</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <label for="observacao_rcq">Observação(ões):
+      <textarea id="observacao_rcq" name="observacao_rcq" rows="3"></textarea>
+    </label>
+  </fieldset>
+  <div class="button-group">
+    <button type="button" class="print-btn" onclick="window.print()">Imprimir Antropometria</button>
+    <button type="button" class="save-btn" onclick="saveFormData('formAntropometria')">Salvar</button>
+    <button type="button" class="clear-btn" onclick="clearForm('formAntropometria')">Limpar Formulário</button>
+  </div>
+</form>
+
+<form id="formComposicao" class="section" onsubmit="return false;" enctype="multipart/form-data">
+  <h2>Composição Corporal</h2>
+
+  <label>Data da avaliação: <input type="date" name="data_avaliacao" /></label>
+  <label>Bioimpedância: <input type="number" step="0.01" name="bioimpedancia" /></label>
+
+  <label>Envie o arquivo da bioimpedância: 
+    <input type="file" name="arquivo_bioimpedancia" accept=".pdf,.jpg,.png" />
+  </label>
+
+  <div id="composicaoPreview"></div>
+  <div class="button-group">
+    <button type="button" class="print-btn" onclick="window.print()">Imprimir Composição Corporal</button>
+    <button type="button" class="save-btn" onclick="saveFormData('formComposicao')">Salvar</button>
+    <button type="button" class="clear-btn" onclick="clearForm('formComposicao')">Limpar Formulário</button>
+  </div>
+</form>
+
+<form id="formPostural" class="section" onsubmit="return false;" enctype="multipart/form-data">
+  <h2>Avaliação Postural</h2>
+
+  <label>Observação(ões):<textarea name="observacao_postural" rows="3"></textarea></label>
+
+  <label>Envie a foto da avaliação postural: 
+    <input type="file" name="arquivo_postural" accept=".jpg,.png,.pdf" />
+  </label>
+
+  <div id="posturalPreview"></div>
+  <div class="button-group">
+    <button type="button" class="print-btn" onclick="window.print()">Imprimir Avaliação Postural</button>
+    <button type="button" class="save-btn" onclick="saveFormData('formPostural')">Salvar</button>
+    <button type="button" class="clear-btn" onclick="clearForm('formPostural')">Limpar Formulário</button>
+  </div>
+</form>
+
+<form id="formTestesFisicos" class="section" onsubmit="return false;">
+  <h2>Testes Físicos</h2>
+
+  <fieldset>
+    <legend>Força e Resistência Muscular</legend>
+    <label>Teste de flexão de braço (máximo de repetições em 1 minuto ou até a falha):
+      <input type="number" step="1" name="teste_flexao_braco" />
+    </label>
+    <label>Teste de abdominal (sit-up ou crunch) — 1 minuto:
+      <input type="number" step="1" name="teste_abdominal" />
+    </label>
+  </fieldset>
+
+  <fieldset>
+    <legend>Capacidade Cardiorrespiratória</legend>
+    <label>Teste de 3 minutos no Step (Harvard ou adaptado):
+      <input type="text" name="teste_step" />
+    </label>
+  </fieldset>
+  <div class="button-group">
+    <button type="button" class="print-btn" onclick="window.print()">Imprimir Testes Físicos</button>
+    <button type="button" class="save-btn" onclick="saveFormData('formTestesFisicos')">Salvar</button>
+    <button type="button" class="clear-btn" onclick="clearForm('formTestesFisicos')">Limpar Formulário</button>
+  </div>
+</form>
+
+<script>
+  function showSection(sectionId) {
+    document.querySelectorAll('form.section').forEach(form => {
+      form.classList.remove('active');
+    });
+    document.getElementById(sectionId).classList.add('active');
+  }
+
+  // Nova função para baixar o arquivo
+  function downloadFile(filename, text, mimeType) {
+    const element = document.createElement('a');
+    element.setAttribute('href', `data:${mimeType};charset=utf-8,` + encodeURIComponent(text));
+    element.setAttribute('download', filename);
+    element.style.display = 'none';
+    document.body.appendChild(element);
+    element.click();
+    document.body.removeChild(element);
+  }
+
+  function saveFormData(formId) {
+    const form = document.getElementById(formId);
+    const formData = new FormData(form);
+    const obj = {};
+
+    // Coleta dados dos campos de texto, número, email, textarea, select
+    formData.forEach((value, key) => {
+      // Verifica se o campo é um arquivo antes de adicionar ao objeto para download de texto
+      if (form.elements[key] && form.elements[key].type !== 'file') {
+        obj[key] = value;
+      }
+    });
+
+    // Lida com checkboxes e radio buttons separadamente
+    form.querySelectorAll('input[type="checkbox"], input[type="radio"]').forEach(field => {
+      if (field.checked) {
+        if (field.type === 'radio') {
+          obj[field.name] = field.value; // Para radio buttons, armazena apenas o valor selecionado
+        } else {
+          // Para checkboxes, adiciona a um array se houver múltiplos, ou diretamente se for o primeiro
+          if (!obj[field.name]) {
+            obj[field.name] = [];
+          }
+          obj[field.name].push(field.value);
+        }
+      }
+    });
+
+    // Salva localmente (como já estava)
+    localStorage.setItem(formId, JSON.stringify(obj));
+    alert('Dados salvos localmente.');
+
+    // Prepara e baixa o arquivo JSON
+    const jsonString = JSON.stringify(obj, null, 2); // 2 para formatação bonita
+    const filename = `${formId}_dados.json`;
+    downloadFile(filename, jsonString, 'application/json');
+
+    // Lida com o download de arquivos (se houver)
+    const fileInputs = form.querySelectorAll('input[type="file"]');
+    fileInputs.forEach(input => {
+      if (input.files.length > 0) {
+        const file = input.files[0];
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const fileContent = e.target.result; // Data URL do arquivo
+          const fileExtension = file.name.split('.').pop();
+          const fileDownloadName = `${formId}_${input.name}.${fileExtension}`;
+          
+          const a = document.createElement('a');
+          a.href = fileContent; // A Data URL pode ser usada diretamente como href
+          a.download = fileDownloadName;
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+        };
+        reader.readAsDataURL(file); // Lê o arquivo como uma Data URL
+      }
+    });
+  }
+
+  function clearForm(formId) {
+    const form = document.getElementById(formId);
+    form.reset();
+    localStorage.removeItem(formId);
+    // Limpar pré-visualizações de arquivos
+    const previewElementId = formId === 'formComposicao' ? 'composicaoPreview' : (formId === 'formPostural' ? 'posturalPreview' : null);
+    if (previewElementId) {
+      document.getElementById(previewElementId).innerHTML = '';
+    }
+  }
+
+  function previewArquivo(inputSelector, previewSelector) {
+    const input = document.querySelector(inputSelector);
+    const preview = document.getElementById(previewSelector);
+
+    if (!input || !preview) return;
+
+    input.addEventListener("change", function (e) {
+      preview.innerHTML = "";
+      const file = e.target.files[0];
+      if (!file) return;
+
+      if (file.type.startsWith("image/")) {
+        const img = document.createElement("img");
+        img.src = URL.createObjectURL(file);
+        img.style.maxWidth = "300px";
+        img.style.marginTop = "10px";
+        // Estilos para a imagem de preview para combinar com o layout
+        img.style.border = "1px solid #f6a117"; 
+        img.style.borderRadius = "4px";
+        preview.appendChild(img);
+      } else if (file.type === "application/pdf") {
+        const iframe = document.createElement("iframe");
+        iframe.src = URL.createObjectURL(file);
+        iframe.width = "100%";
+        iframe.height = "500px";
+        // Estilos para o iframe de preview para combinar com o layout
+        iframe.style.border = "1px solid #f6a117"; 
+        iframe.style.borderRadius = "4px";
+        iframe.style.marginTop = "10px";
+        preview.appendChild(iframe);
+      } else {
+        preview.textContent = "Tipo de arquivo não suportado para pré-visualização.";
+        preview.style.color = "white"; // Garante que a mensagem seja visível
+      }
+    });
+  }
+
+  // Ativa visualização para ambos os formulários
+  previewArquivo("input[name='arquivo_bioimpedancia']", "composicaoPreview");
+  previewArquivo("input[name='arquivo_postural']", "posturalPreview");
+
+  // Função para calcular RCQ
+  function calcularRCQAntropometria() {
+    const cintura = parseFloat(document.getElementById('cintura_calc').value);
+    const quadril = parseFloat(document.getElementById('quadril_calc').value);
+    const sexo = document.getElementById('sexo_calc').value;
+    const resultadoDiv = document.getElementById('resultadoRCQAntropometria');
+
+    if (isNaN(cintura) || isNaN(quadril) || cintura <= 0 || quadril <= 0 || !sexo) {
+      resultadoDiv.innerHTML = "Por favor, insira valores válidos para cintura e quadril e selecione o sexo.";
+      resultadoDiv.style.color = "#f6a117"; // Cor para mensagens de erro/alerta
+      return;
+    }
+
+    const rcq = cintura / quadril;
+    let classificacao = "";
+
+    if (sexo === "masculino") {
+      if (rcq < 0.90) {
+        classificacao = "Baixo Risco";
+      } else if (rcq >= 0.90 && rcq <= 0.99) {
+        classificacao = "Risco Moderado";
+      } else {
+        classificacao = "Alto Risco";
+      }
+    } else if (sexo === "feminino") {
+      if (rcq < 0.80) {
+        classificacao = "Baixo Risco";
+      } else if (rcq >= 0.80 && rcq <= 0.84) {
+        classificacao = "Risco Moderado";
+      } else {
+        classificacao = "Alto Risco";
+      }
+    }
+
+    resultadoDiv.innerHTML = `RCQ: <strong>${rcq.toFixed(2)}</strong><br/>Classificação: <strong>${classificacao}</strong>`;
+    resultadoDiv.style.color = "white"; // Cor padrão para resultados
+
+    // Opcional: preencher os campos de classificação no formulário principal
+    if (sexo === "masculino") {
+      document.querySelector('input[name="classificacao_cintura_quadril_masc"]').value = classificacao;
+      document.querySelector('input[name="classificacao_cintura_quadril_fem"]').value = ''; // Limpa o outro se preenchido
+    } else if (sexo === "feminino") {
+      document.querySelector('input[name="classificacao_cintura_quadril_fem"]').value = classificacao;
+      document.querySelector('input[name="classificacao_cintura_quadril_masc"]').value = ''; // Limpa o outro se preenchido
+    }
+  }
+
+
+  // Carrega dados salvos ao abrir a página
+  window.onload = () => {
+    document.querySelectorAll('form.section').forEach(form => {
+      const saved = localStorage.getItem(form.id);
+      if (saved) {
+        const data = JSON.parse(saved);
+        Object.keys(data).forEach(key => {
+          const field = form.elements[key];
+          if (field) {
+            if (field.type === 'checkbox') {
+              // Para checkboxes, data[key] é um array
+              if (Array.isArray(data[key]) && data[key].includes(field.value)) {
+                field.checked = true;
+              }
+            } else if (field.type === 'radio') {
+              // Para radio buttons, data[key] é o valor selecionado
+              if (field.value === data[key]) {
+                field.checked = true;
+              }
+            } else {
+              field.value = data[key];
+            }
+          }
+        });
+      }
+    });
+    // Garante que a primeira seção seja exibida ao carregar a página
+    showSection('formInformacoesPessoais');
+  };
+</script>
+
+</body>
+</html>
